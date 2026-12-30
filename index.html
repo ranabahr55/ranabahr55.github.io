@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rana Bahr</title>
+<meta name="claude:search" content="Portfolio of Rana Bahr, a mechanical and aerospace engineering student. It shows a timeline of five projects on a deep navy page: autonomous drones, a motorized camera slider design, a CVT guard, a machined alarm clock and audio streaming software. Visitors can read project details, open reports and download a resume.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mechanical and aerospace engineering student at GWU. I design, machine and debug robots and mechanical systems.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rana Bahr, mechanical and aerospace engineering student">
+<meta property="og:description" content="I design, machine and debug robots and mechanical systems.">
+<meta property="og:url" content="https://ranabahr55.github.io/">
+<meta property="og:image" content="https://ranabahr55.github.io/images/link-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="hero" id="top">
+  <nav aria-label="Main">
+    <a class="name" href="#top">Rana Bahr</a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+  <img class="headshot" src="images/headshot.jpg" width="640" height="768" alt="Portrait of Rana Bahr">
+  <div class="hero-text">
+    <h1>I design, machine and debug robots and mechanical systems.</h1>
+    <p>I’m Rana, a mechanical and aerospace engineering student at The George Washington University. I’m looking for internships in robotics, mechanical design and energy.</p>
+    <p class="buttons">
+      <a class="button main" href="mailto:ranabahr55@gmail.com">Email me</a>
+      <a class="button" href="Rana_Bahr_Resume.pdf" download>Download resume</a>
+      <a class="button" href="https://www.linkedin.com/in/rana-bahr-9a486a32b/">LinkedIn</a>
+      <a class="button" href="https://github.com/ranabahr55">GitHub</a>
+    </p>
+  </div>
+</header>
+
+<main>
+<section id="projects">
+  <h2>Projects</h2>
+  <ol class="timeline">
+    <!-- PROJECT: drones. -->
+    <li>
+      <p class="when"><time>June 2026 to now</time><span>In progress</span></p>
+  <article id="drones">
+    <div class="text">
+      <h3>Autonomous drones</h3>
+      <p class="role">Research assistant, Flight Dynamics and Controls Lab, GWU</p>
+      <dl>
+        <dt>Problem</dt>
+        <dd>One of our drones fell about 5 seconds after takeoff. We needed it to fly on its own using motion capture.</dd>
+        <dt>What I did</dt>
+        <dd>I traced the fall to bad IMU data, plus signal and router problems. I corrected the sensor, motion capture and motor communication setups. I also wrote firmware, calibrated four types of sensors and designed PCBs for motion capture.</dd>
+        <dt>Result</dt>
+        <dd>The drone flies stably again. We have flown 10 drones at the same time.</dd>
+        <dt>Tools</dt>
+        <dd>C, Python, STM32, ESP32-S3, Jetson Nano, Vicon, BDShot, KISS telemetry, ROS/ROS2, PCB design</dd>
+      </dl>
+    </div>
+    <div class="visual">
+      <figure class="photo"><img src="images/drone.jpg" width="1200" height="800" alt="Drone hovering inside the lab’s safety net"><figcaption>One of our drones hovering inside the lab’s safety net</figcaption></figure>
+      <div class="panel">
+        <h4>A sensor link I built for the lab</h4>
+        <ol class="flow">
+          <li><b>IMU and pressure sensor</b><span>Two sensors share one SPI bus</span></li>
+          <li><b>STM32 board</b><span>My C firmware numbers each message and adds an error check</span></li>
+          <li><b>USB-C</b><span>One cable carries both data streams</span></li>
+          <li><b>Python reader</b><span>Rejects corrupted data, counts losses and logs to CSV</span></li>
+        </ol>
+        <p><a href="https://github.com/ranabahr55/imu_pressure_parallel_link">View the code on GitHub</a></p>
+      </div>
+    </div>
+  </article>
+    </li>
+
+    <!-- PROJECT: slider.  -->
+    <li>
+      <p class="when"><time>Fall 2026</time><span>Design complete</span></p>
+  <article id="slider" class="wide">
+    <div class="text">
+      <h3>Motorized camera slider</h3>
+      <p class="role">CAD lead and motor subsystem owner, team of 4, GWU</p>
+      <p class="note">This is a finished design. It hasn’t been built or physically tested.</p>
+      <dl>
+        <dt>Problem</dt>
+        <dd>Our customer hikes and takes photos. She wanted smooth time-lapses without carrying a separate tripod.</dd>
+        <dt>What I did</dt>
+        <dd>I led the SolidWorks model through 4 iterations and sized the motor. I first trusted the catalog torque of a NEMA 14, and I was wrong. My calculations showed it could stall on a slope, so I moved to a NEMA 17. A stronger motor could overload the belt in a jam, so we limited its current and used a wider belt.</dd>
+        <dt>Result</dt>
+        <dd>The customer reviewed the final design and said it does everything she needs.</dd>
+        <dt>Tools</dt>
+        <dd>SolidWorks, torque and load calculations, free-body diagrams. A teammate ran the final FEA.</dd>
+      </dl>
+      <p class="links"><a class="button" href="reports/camera-slider-report.pdf">Read the full report (PDF)</a></p>
+    </div>
+    <div class="visual">
+      <figure class="paper"><img src="images/slider-labeled.webp" width="1500" height="1000" loading="lazy" alt="Labeled SolidWorks model of the camera slider showing the camera plate, platform, guide rods, linear bearings, motor box, leg locking pin, telescoping legs and wide feet"></figure>
+      <div class="panel">
+        <h4>Why I changed the motor</h4>
+        <div class="bars" role="img" aria-label="Torque available from each motor in newton metres. DC motor 0.033, NEMA 14 0.137, NEMA 17 limited to 1 amp 0.193. The design needs 0.150, so only the NEMA 17 is enough.">
+          <div class="bar"><span>DC motor</span><i style="width:16.5%"></i><b>0.033</b></div>
+          <div class="bar"><span>NEMA 14</span><i style="width:68.5%"></i><b>0.137</b></div>
+          <div class="bar yes"><span>NEMA 17 at 1 A</span><i style="width:96.5%"></i><b>0.193</b></div>
+          <div class="need"><span>0.150 needed</span></div>
+        </div>
+        <p>Torque in N·m. The NEMA 14 figure is holding torque, and running torque is lower. The NEMA 17 leaves a calculated margin of 1.29.</p>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><b>80 to 45 cm</b> track length, folded for a backpack</li>
+      <li><b>2.5 kg</b> camera or phone load it’s designed to hold</li>
+      <li><b>$283</b> parts cost, on a $300 budget</li>
+    </ul>
+  </article>
+    </li>
+
+    <!-- PROJECT: cvt. -->
+    <li>
+      <p class="when"><time>Sept 2024 to now</time><span>In progress</span></p>
+  <article id="cvt">
+    <div class="text">
+      <h3>CVT guard for Baja SAE</h3>
+      <p class="role">Mechanical design and manufacturing, team of 4 to 6, GWU</p>
+      <dl>
+        <dt>Problem</dt>
+        <dd>Two earlier guards had failed to protect our car’s drivetrain. We also had to stop belt slip and overheating.</dd>
+        <dt>What I did</dt>
+        <dd>I worked through three designs in SolidWorks. I used FEA, along with torque, friction and thermodynamic analysis, to improve each one. The cover has perforated panels to let air through.</dd>
+        <dt>Result</dt>
+        <dd>No components failed at the Baja SAE competition.</dd>
+        <dt>Tools</dt>
+        <dd>SolidWorks, SolidWorks Simulation, physical load testing</dd>
+      </dl>
+    </div>
+    <figure class="visual photo"><img src="images/cvt-finished.jpg" width="932" height="1140" alt="Welded aluminum CVT guard beside its cover, which has perforated metal panels"><figcaption>The finished guard and cover after welding</figcaption></figure>
+    <figure class="photo"><img src="images/cvt-fitting.jpg" width="932" height="700" loading="lazy" alt="Two hands holding guard pieces in place around the two CVT pulleys"><figcaption>Checking the fit and clearance around the pulleys</figcaption></figure>
+    <ul class="facts stack">
+        <li><b>3</b> design iterations, after 2 earlier guards failed</li>
+        <li><b>3</b> load conditions tested</li>
+        <li><b>0</b> component failures at competition</li>
+      </ul>
+  </article>
+    </li>
+
+    <!-- PROJECT: audio.  -->
+    <li>
+      <p class="when"><time>June 2026</time></p>
+  <article id="audio">
+    <div class="text">
+      <h3>Real-time audio streaming</h3>
+      <p class="role">Personal project</p>
+      <dl>
+        <dt>Problem</dt>
+        <dd>I wanted to send live microphone audio from one computer to another without long delays.</dd>
+        <dt>What I did</dt>
+        <dd>I wrote a C++ program that records, compresses and sends the audio. I wrote a Python program that receives it and covers up any lost pieces.</dd>
+        <dt>Result</dt>
+        <dd>Speech recorded on one side is saved as a clean audio file on the other.</dd>
+        <dt>Tools</dt>
+        <dd>C++, Python, Linux, Zenoh, Opus, PortAudio</dd>
+      </dl>
+    </div>
+    <div class="visual">
+      <div class="panel">
+        <h4>How the sound travels</h4>
+        <ol class="flow">
+          <li><b>Microphone</b><span>Records at 48 kHz</span></li>
+          <li><b>C++ sender</b><span>Compresses 20 ms at a time and numbers each piece</span></li>
+          <li><b>Network</b><span>Zenoh carries it to the other computer</span></li>
+          <li><b>Python receiver</b><span>Finds missing pieces, fills the gaps and saves the file</span></li>
+        </ol>
+        <p><a href="https://github.com/ranabahr55/audio">View the code on GitHub</a></p>
+      </div>
+    </div>
+  </article>
+    </li>
+
+    <!-- PROJECT: clock.  -->
+    <li>
+      <p class="when"><time>Sept 2025</time></p>
+  <article id="clock" class="wide">
+    <div class="text">
+      <h3>Machined alarm clock</h3>
+      <p class="role">Quality control lead, team of 4, GWU</p>
+      <dl>
+        <dt>Problem</dt>
+        <dd>We had to machine a working product from raw stock. We chose an alarm clock and built the body around a clock movement we bought.</dd>
+        <dt>What I did</dt>
+        <dd>I checked every machined part to ±0.005 in. and documented our process. I focused on the front, the back and the final assembly. In a test fit, two frames were too long and the holes didn’t line up. We had left spare material at the ends, so we sheared off a few millimeters and the holes lined up.</dd>
+        <dt>Result</dt>
+        <dd>A working clock made from 22 parts in aluminum, steel, copper and PVC.</dd>
+        <dt>Tools</dt>
+        <dd>Vertical mill, lathe, shear, band saw, hand files, GD&amp;T</dd>
+      </dl>
+      <p class="links"><a class="button" href="reports/alarm-clock-report.pdf">Read the full report (PDF)</a></p>
+    </div>
+    <figure class="visual photo tall"><img src="images/clock-finished.jpg" width="975" height="1300" loading="lazy" alt="Finished square aluminum alarm clock with one copper chime and one aluminum chime on top"><figcaption>The finished clock</figcaption></figure>
+    <div class="strip">
+      <figure><img src="images/clock-milling.jpg" width="975" height="1300" loading="lazy" alt="Milling machine cutting the round opening in a clock face covered in metal chips"><figcaption>Milling a face</figcaption></figure>
+      <figure><img src="images/clock-drilling.jpg" width="975" height="1300" loading="lazy" alt="Drill above a metal plate painted with blue layout fluid and marked with a scribed grid"><figcaption>Drilling to scribed lines</figcaption></figure>
+      <figure><img src="images/clock-frame.jpg" width="975" height="1300" loading="lazy" alt="Inside of the clock body with four internal rods at the corners"><figcaption>Rods holding it square</figcaption></figure>
+      <figure><img src="images/clock-chimes.jpg" width="975" height="1300" loading="lazy" alt="Copper and aluminum chimes standing on a milling machine vise"><figcaption>The two chimes</figcaption></figure>
+    </div>
+  </article>
+    </li>
+  </ol>
+</section>
+
+<section id="experience" class="blue">
+  <h2>Experience</h2>
+  <ol class="jobs">
+    <li><time>Dec 2026 to now</time><div><h3>Energy and Propulsion Lead, GWU eYacht</h3><p>I lead high-voltage design and testing, from the batteries through the motor.</p></div></li>
+    <li><time>Aug 2026 to now</time><div><h3>Robotics Instructor, UP Robotics</h3><p>I coach 8 students in FLL, FTC and VEX IQ. Our teams have qualified for 2 competitions.</p></div></li>
+    <li><time>June 2026 to now</time><div><h3>Undergraduate Research Assistant, Flight Dynamics and Controls Lab</h3><p>I build, program and test autonomous drones. I also taught 12 students with 3 lab guides and 5 live demos.</p></div></li>
+    <li><time>Apr 2025 to now</time><div><h3>Academic Excellence Chair, National Society of Black Engineers, GWU</h3><p>I mentor 15+ engineering students. I also lead the Decision Lab, which connects about 40 students with mentors.</p></div></li>
+    <li><time>Sept 2024 to now</time><div><h3>Mechanical Design and Manufacturing, Baja SAE, GWU</h3><p>I design and test drivetrain parts for our competition car.</p></div></li>
+    <li><time>May 2028 (expected)</time><div><h3>B.S. Mechanical and Aerospace Engineering</h3><p>The George Washington University, Washington, DC</p></div></li>
+  </ol>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>CAD and analysis</h3><p>SolidWorks, SolidWorks Simulation (FEA), AutoCAD, GD&amp;T, tolerance analysis, load and thermal analysis</p></div>
+    <div><h3>Fabrication and testing</h3><p>Vertical mill, lathe, drilling, 3D printing, soldering, inspection, load testing, multimeter, oscilloscope</p></div>
+    <div><h3>Robotics and electronics</h3><p>STM32, ESP32-S3, Jetson Nano, Raspberry Pi, PCB design, ROS/ROS2, Vicon, BDShot, KISS telemetry, cameras, LiDAR, radar, GPS, state estimation, motion planning</p></div>
+    <div><h3>Software</h3><p>C++, C, Python (NumPy, pandas), Linux, Git, Microsoft Excel, Word, PowerPoint</p></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About me</h2>
+  <div class="about">
+    <p>I like the point where a mechanical design meets the electronics that make it move. Robotics is what I most want to work on, and energy is a close second. Outside the lab, I coach robotics teams and help other engineering students.</p>
+  </div>
+</section>
+</main>
+
+<footer id="contact" class="blue">
+  <h2>Looking for an intern?</h2>
+  <p>I’d like to hear what your team is building. My email is <a href="mailto:ranabahr55@gmail.com">ranabahr55@gmail.com</a>.</p>
+  <p class="buttons">
+    <a class="button main" href="mailto:ranabahr55@gmail.com">Email me</a>
+    <a class="button" href="Rana_Bahr_Resume.pdf" download>Download resume</a>
+    <a class="button" href="https://www.linkedin.com/in/rana-bahr-9a486a32b/">LinkedIn</a>
+    <a class="button" href="https://github.com/ranabahr55">GitHub</a>
+  </p>
+</footer>
+</body>
+</html>
